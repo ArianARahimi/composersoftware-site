@@ -73,8 +73,9 @@ function backdropStart() {
     speed: rand(0.6, 1.3),                              // radians per second
   });
   function layer(palette) {
-    const f = any(PATTERNS), field = new Uint8Array(T * T);
-    for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) field[y * T + x] = Math.round(f(x, y) * 2) & 255;   // in half units
+    // in sixteenths of a unit, so the colour bands creep a little every frame instead of in steps
+    const f = any(PATTERNS), field = new Uint16Array(T * T);
+    for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) field[y * T + x] = Math.round(f(x, y) * 16) & 2047;
     const mode = any(["side", "split", "squash"]);
     return {
       field, palette, mode,
@@ -117,7 +118,7 @@ function backdropStart() {
     l.shift = shift;
     const d = l.img.data;
     for (let i = 0; i < T * T; i++) {
-      const c = l.palette[((l.field[i] + shift) >> 4) & 3];
+      const c = l.palette[((l.field[i] + shift) >> 7) & 3];
       d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255;
     }
     l.tc.putImageData(l.img, 0, 0);
@@ -145,28 +146,40 @@ function backdropStart() {
   // never split into thin slivers that flicker as the wave moves.
   function paint(l, i, s) {
     const q = now(l, s), sx = l.vx * s, sy = vy * s;
-    recolour(l, Math.round(l.drift * s * 2));
+    recolour(l, Math.round(l.drift * s * 16));
     // the pattern only gets its scale, set before fillStyle: iPhone browsers
     // ignore pattern transforms changed after that. Rows move the canvas.
     at.a = at.d = px;
     l.pattern.setTransform(at);
     ctx.fillStyle = l.pattern;
-    const fill = (y, e, f) => {
+    const fill = (y, e, f, h = px) => {
       ctx.setTransform(1, 0, 0, 1, e, f);
-      ctx.fillRect(-e, y - f, W, px);
+      ctx.fillRect(-e, y - f, W, h);
     };
     // rows sit on lines that scroll up or down a screen pixel at a time, the
     // same lines for both layers
-    // Each row slides sideways (alternate rows opposite in split mode), or in
-    // squash mode shows a pattern row a whole number of rows away, so bands of
-    // rows stretch and squash; kept below one row per row, so rows never fold over.
     const f = Math.round(-sy * px);
-    const amp = l.mode === "squash" ? Math.min(q.amp, 0.8 / q.freq) : q.amp;
-    for (let y = ((f % px) + px) % px - px; y < H; y += px) {
-      const row = (y - f) / px;                         // the pattern row in this band
-      const wave = amp * Math.sin(q.freq * row + phase[i]);
-      if (l.mode === "squash") fill(y, Math.round(sx * px), f - Math.round(wave) * px);
-      else fill(y, Math.round((sx + (l.mode === "split" && (row & 1) ? -wave : wave)) * px), f);
+    if (l.mode === "squash") {
+      // Each screen line shows the pattern line a few screen pixels away, so blocks
+      // stretch and squash smoothly; at most 0.35 pixels per pixel, so no block gets
+      // thinner than two thirds. Lines with the same offset are drawn together.
+      const amp = Math.min(q.amp, 0.35 / q.freq) * px, e = Math.round(sx * px);
+      let top = 0, off = null;
+      for (let y = 0; y <= H; y++) {
+        const o = y < H ? Math.round(amp * Math.sin(q.freq * (y - f) / px + phase[i])) : NaN;
+        if (o !== off) {
+          if (y > top) fill(top, e, f - off, y - top);
+          top = y;
+          off = o;
+        }
+      }
+    } else {
+      // Each row slides sideways (alternate rows opposite in split mode).
+      for (let y = ((f % px) + px) % px - px; y < H; y += px) {
+        const row = (y - f) / px;                       // the pattern row in this band
+        const wave = q.amp * Math.sin(q.freq * row + phase[i]);
+        fill(y, Math.round((sx + (l.mode === "split" && (row & 1) ? -wave : wave)) * px), f);
+      }
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
