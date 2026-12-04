@@ -59,6 +59,11 @@ The download window has a 32x32 slot per system. Put the pixel art in
 `icons/windows.png`, `icons/macos.png` and `icons/linux.png`. Draw at 32x32 so
 one art pixel is one screen pixel, like the font (16x16 also works, doubled).
 
+Each project's window has its icon in the top right corner: `icons/queenfisher.png`
+and `icons/vt-quarantine.png`, also 32x32. The Queenfisher fish is based on the "Fish"
+emoji from Microsoft's [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji)
+(MIT License).
+
 ## Hosting
 
 GitHub Pages, deployed by the workflow on every push to `main`. Custom domain in `CNAME`.
