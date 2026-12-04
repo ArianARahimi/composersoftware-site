@@ -539,9 +539,9 @@ code.wrap { overflow-wrap: anywhere; }
   margin-right: 16px;
   image-rendering: pixelated;
 }
-/* a project page's title in its icon's main colour */
-.page.qf { color: #80cc00; }
-.page.vtq { color: #0099ff; }
+/* a project page's highlights in its icon's main colour (header and footer stay yellow) */
+main.qf { --yellow: #80cc00; }
+main.vtq { --yellow: #0099ff; }
 
 /* small phones: narrower tiles so the download window fits a 320px screen */
 @media (max-width: 420px) {
