@@ -21,7 +21,7 @@ BASE = {
     "default-src": ["'none'"],
     "script-src": ["'self'"],
     "style-src": ["'self'"],
-    "img-src": ["'self'"],
+    "img-src": ["'self'", "data:"],   # data: = the icons built into style.css
     "font-src": ["'self'"],
     "connect-src": ["'none'"],
     "base-uri": ["'none'"],

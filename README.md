@@ -56,11 +56,16 @@ page's Latest are put newest project first the same way (`<!--latest-->`/`<!--it
 ## Download icons
 
 The download window has a 32x32 slot per system. Put the pixel art in
-`icons/windows.png`, `icons/macos.png` and `icons/linux.png`. Draw at 32x32 so
+`icons/windows.png`, `icons/macos.png` and `icons/linux.png` (then run `tools/inline-icons.py`). Draw at 32x32 so
 one art pixel is one screen pixel, like the font (16x16 also works, doubled).
 
-Each project's window has its icon in the top right corner: `icons/queenfisher.png`
-and `icons/vt-quarantine.png`, also 32x32. The Queenfisher fish is based on the "Fish"
+Each project's window has its icon in the top right corner, and its page has it before the
+title: `icons/queenfisher.png` and `icons/vt-quarantine.png`, also 32x32.
+
+All icons are built into `style.css`, so they draw with the page instead of popping in
+a moment later. After editing one, run `python3 tools/inline-icons.py` and raise the `?v=`.
+
+The Queenfisher fish is based on the "Fish"
 emoji from Microsoft's [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji)
 (MIT License).
 

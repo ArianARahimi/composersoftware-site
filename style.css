@@ -519,12 +519,13 @@ code.wrap { overflow-wrap: anywhere; }
   background: center / 32px 32px no-repeat;
   image-rendering: pixelated;
 }
-.icon-windows { background-image: url("icons/windows.png"); }
-.icon-macos { background-image: url("icons/macos.png"); }
-.icon-linux { background-image: url("icons/linux.png"); }
+.icon-windows { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAJ9JREFUWIXtlkEOhCAQBKuNIdGn+Qr+/4nZA7rC3gYPsyZThONAYWK6ZWBMIBAANjeP2vzSDrG2HRz7/h2wc3nY6ma3AIDkOuCX80FulsjLGb5AECmQAimQAuECq0B9sLgRuoLllcidw/eoaEk+1yf6PjBRByjl6CYMb6+ptYx94GEiw5M+EHU5//AbpkAKpEAKhAusII3B4kNCV7C8kg/D1iMYDaxWoQAAAABJRU5ErkJggg=="); }
+.icon-macos { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAy0lEQVR4nO1X0Q6EMAgDvpw/78XEh0UHokdvibkmM2oGpQN0U+kDhnutGlkXubs3uXpGvqkfx1Jy3HFghKCUNnkCfOvPpA/KMALbRjMnx9Y6PGuDTVzZQXWn74s2kqpw95OKGS6UZghXAZGCpvGz78AMl7kHUX0Kk8Ww1Utvshj2D0BengJUqxSrOsHGSaSNJarRgcEecE1rQLcLcXtd+x0LH5p1gZJXQSt5AYt9xmeVSSzyKABGELd3xbIjS0e1hVOOqtLKCejRKekDj8GG4e7OG5kAAAAASUVORK5CYII="); }
+.icon-linux { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABX0lEQVR4nMVWwW3DMAwkCS/Qb1ZIN8jDI7TPLNEdvEM6RJ/JBv50hK7Qb0dgQcNOZFWiSFu1DxDgmEfekRJiIfjBhTh6iqFXtOs6lRjETbXRIh6KWg14jWji0r17SV6Qu604/F1ZEPwzxq3gPbtnzQDBBtCmQBsa2HX8vOsENBBshNw5aLQk5gcfEYscjZc7B2QRT/32vFu1BZjpKOZYeG4DOBbVioexJSYIdkbjIfPlWN0A5QIyzulAiXA8Xnz7Anh/npkSvncbGi04mBgF4u5nwuNz9TPAzpEL35tDtcTv2+LMpVzg9vlzL2gVn4Qld/UZeP34huv5MCucExYIZxKW3DXg8HN8PR/UTyxfjgOnxIvqlicQT+Ll9AQxpGNZ1o4tFxPOXUamLsOV4vV9755CldvQhJIB7XbEKfFS0RQ8UyAwoG3b4W82tZZAzkJ4Q2Kt+yVwbMPDgHW8tU38AtJOF6FudQC3AAAAAElFTkSuQmCC"); }
 
 /* project icon, top right inside its window */
 .win-icon {
+  display: block;
   float: right;
   width: 32px;
   height: 32px;
@@ -533,12 +534,18 @@ code.wrap { overflow-wrap: anywhere; }
 }
 /* project icon beside a project page's title, as tall as the title */
 .title-icon {
+  display: inline-block;
   vertical-align: top;
   width: 32px;
   height: 32px;
-  margin-right: 16px;
+  margin-right: 8px;
   image-rendering: pixelated;
 }
+/* project pages show once their screenshots are in (head script, at most 0.5 s), so nothing pops in */
+html.wait body { visibility: hidden; }
+/* project icons, built into the stylesheet so they draw with the first frame */
+.icon-queenfisher { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVR4nO1WsW3DMBAkCW2UDOAyRYbQGO7y6TKGh0iR0qULZyYGL+mJ44sv0RSBFMkBAm2Lurs/vmg699fhDzwbe/D6VvFbHIs3zu8Xd6V67qFV/Ov7sjmJiCIR7ZoIPcWvn26qnoj48myit4EkhKP+LOI1Cewh6usWx0h3F0/k0sgXzJni3+DJ4B9tNI6fqz29umxkLM038UICiafUoP5Io2m8PI1aJOPRPcK/DUfFWRTBiUxi87IUgT0SHhWXuFlYi2tDzMWJFAykBg2mkkEsFW6B54g49ggYSK9oqKlexEsVW2alct2oVgKxJM4P0fPc+UiuK9Lg+ZKUfkv0JhW2iD7eRkf3vHIhF1OlEedb4qseOKtmYRIhKyWj71vzsWdKO6QH3rQMmsQi3zOJJmQP0HtPwC+cQg9xDWnE02wgWgY8bKWmCMbPqNmwSm9BMQHsBS2C+0BNxViMJCDAt2BQz3IKi7v2uGWtmUv6ytoHvMHDf7Gp4lqg+CIi675qRDExGFyQxBpoKjuUKHI0YSXQfCgpHESyw4g6lKQ5xv1tqIeSuBjQpBZ5k7hlwqpoj7xJ3MKhinqBflP8H64DfgDuEM/46an1KAAAAABJRU5ErkJggg=="); }
+.icon-vt-quarantine { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAZNJREFUWIXVletRhDAUhQ+OvVjALcA+LAALsIE0YAGhgK3AAuB/UseWcf0R8n5sEAQ9M0yc7KzftydwAf5iSDFDMtsVzPxbrKdsh5m1BogAu2Iy+07mQKlcADE8lEjXotRGyaHUAKZARgOazAoAGHO52op3Da2/AIic0yMQwiMJm5AYbWsQ0QoHAFFm1Y7A/aNd8HhfCFE8jqZA2kD8Ydh1uE1OIhEYShKnNiBEfi/sbkApcheIzm1AqRjy+bac10AKd9/Z2EAeO0Qku0Ay0+ivUuZ5ZhqZAclEigHJgFgvcB88EEhjJVpwIuXgZvUCawv9DfSmDt/ZQI9ECi834OH9EvKxRPuXy+76y0/B6P8cpvzjZVnwcXuNhlD57jfvgNojCADPj8ogbSTml8XtpXBkE/DuFVZ4TaL6moT07/JsGDXGsIcLCCHQgrcTPHrRHCDVcfY/ufEqAtsktsPbtUjmYv1B/My/Y3/taVrHcMjzvlEihR975q3IXOI8OEwL18Ft7Hi+BO5jZ/slcJdL4anEv883sc8ktjI0lxIAAAAASUVORK5CYII="); }
 /* a project page's highlights in its icon's main colour (header and footer stay yellow) */
 main.qf { --yellow: #80cc00; }
 main.vtq { --yellow: #0099ff; }

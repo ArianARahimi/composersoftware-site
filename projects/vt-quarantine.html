@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-V8QQ0bM8vK+sYGxIPWsoI2Yh4qMjP/+s12MYfNsLYGE='; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YGtvpHgfAH+NTZMIymzWfTpnlQgq2ix/DwbqxoOQWu0='; style-src 'self' 'sha256-V8QQ0bM8vK+sYGxIPWsoI2Yh4qMjP/+s12MYfNsLYGE='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <style>html{background:#000}</style>
+<script>(function(){var d=document.documentElement,show=function(){d.classList.remove("wait")};d.classList.add("wait");addEventListener("load",show);setTimeout(show,500)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VirusTotal Quarantine - Composer Software</title>
 <meta name="description" content="VirusTotal Quarantine: every download checked on VirusTotal before it reaches your Downloads folder.">
@@ -22,7 +23,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/atom+xml" title="Composer Software releases" href="/feed.xml">
 <link rel="canonical" href="https://composersoftware.net/projects/vt-quarantine">
-<link rel="stylesheet" href="/style.css?v=143">
+<link rel="stylesheet" href="/style.css?v=144">
 <link rel="preload" href="/fonts/Px437_IBM_VGA_8x16.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/site.js?v=108" defer></script>
 </head>
@@ -41,7 +42,7 @@
 
 <main class="vtq">
   <p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">&gt;</span> <a href="/projects/">Projects</a> <span aria-hidden="true">&gt;</span> VirusTotal Quarantine</p>
-  <h1 class="page"><img class="title-icon" src="/icons/vt-quarantine.png" width="32" height="32" alt="">VirusTotal Quarantine</h1>
+  <h1 class="page"><span class="title-icon icon-vt-quarantine" aria-hidden="true"></span>VirusTotal Quarantine</h1>
   <section class="get" aria-label="Get VirusTotal Quarantine">
     <div class="dos dos-open">
       <p class="dos-title">Download</p>
@@ -86,7 +87,7 @@
           <dt>Gaming:</dt><dd>while you play fullscreen, questions wait until you're done.</dd>
         </dl>
       </div>
-      <img class="shot" src="/images/vt-quarantine-notifications.webp" width="332" height="531"
+      <img class="shot" fetchpriority="high" src="/images/vt-quarantine-notifications.webp" width="332" height="531"
         alt="Notifications: a flagged setup.exe with Show report and Delete buttons, and a clean file moved to Downloads">
     </div>
   </article>
@@ -148,13 +149,7 @@
       </details>
 
       <details class="topic">
-        <summary>Your browsers</summary>
-        <p>It points your browsers at the quarantine folder by itself and turns off downloads
-          opening on their own. If a browser was open while it installed, restart that browser.</p>
-      </details>
-
-      <details class="topic">
-        <summary>When a file is flagged</summary>
+        <summary>File is flagged</summary>
         <ol class="steps">
           <li>The notification starts with Show report and Delete.</li>
           <li>After Show report, a third button appears: Mark as safe. The other two stay in place, so a quick click never lands on the wrong one.</li>
@@ -181,11 +176,6 @@
           <li>Check only: left where they are, and you only hear about a flagged one</li>
           <li>Off: ignored, and only the quarantine folder is checked</li>
         </ul>
-      </details>
-
-      <details class="topic">
-        <summary>Startup</summary>
-        <p>It starts when you log in, and asks for your API key every time it starts until it has one. If you'd rather start it yourself, turn off Run on startup in Settings.</p>
       </details>
 
       <details class="topic">
