@@ -164,8 +164,18 @@
       </details>
 
       <details class="topic">
+        <summary>Where is my hidden folder?</summary>
+        <p>The quarantine folder is hidden. On Windows and Linux, click the tray icon, then Open quarantine folder. To keep it visible in your file manager:</p>
+        <ul class="list">
+          <li>Windows: in File Explorer, View, Show, Hidden items (Windows 10: View, tick Hidden items)</li>
+          <li>macOS: in Finder, press <code>Cmd+Shift+.</code> (again to hide)</li>
+          <li>Linux: in your file manager, press <code>Ctrl+H</code> (again to hide)</li>
+        </ul>
+      </details>
+
+      <details class="topic">
         <summary>Downloads saved somewhere else</summary>
-        <p>Click the tray icon on Windows. On macOS and Linux, open the app again and pick Settings. Then choose:</p>
+        <p>Open Settings: click the tray icon on Windows and Linux, or open the app again on macOS. Then choose:</p>
         <ul class="list">
           <li>Move into quarantine (the default): checked, then put back where you saved it</li>
           <li>Check only: left where they are, and you only hear about a flagged one</li>
@@ -175,7 +185,7 @@
 
       <details class="topic">
         <summary>Startup</summary>
-        <p>It starts when you log in, and asks for your API key every time it starts until it has one. If you'd rather start it yourself, turn off Run on startup in the tray menu.</p>
+        <p>It starts when you log in, and asks for your API key every time it starts until it has one. If you'd rather start it yourself, turn off Run on startup in Settings.</p>
       </details>
 
       <details class="topic">
@@ -201,7 +211,7 @@
       <details class="topic">
         <summary>Uninstall</summary>
         <ul class="list">
-          <li>Windows: Settings, Apps, VirusTotal Quarantine, Uninstall</li>
+          <li>Windows: open the installer (.msi) again and pick Uninstall, or Settings, Apps, VirusTotal Quarantine, Uninstall. The same box offers Repair, which puts back missing program files and keeps your API key and settings.</li>
           <li>macOS: drag VirusTotal Quarantine to the Trash, or open Uninstall VirusTotal Quarantine and click Remove</li>
           <li>Linux: <code>vt-quarantine --uninstall</code>, then remove the package</li>
         </ul>
