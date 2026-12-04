@@ -45,8 +45,8 @@ latest one under Latest.
 
 Release info comes from GitHub when the site is built (on every push and every
 week): `tools/releases.py` fills in any element marked
-`<span class="release" data-repo="OWNER/REPO" data-view="tag">…</span><!--/release-->`
-(`tag` = version and date, `notes` = what's new with a link). What's new is the
+`<span class="release" data-repo="OWNER/REPO" data-view="version">…</span><!--/release-->`
+(`version` = the version, `notes` = what's new with a link). What's new is the
 release notes' "What's new" section if there is one, otherwise the commit titles
 since the previous release. For a new project, add the same markers, and its name in
 `NAMES` in `tools/releases.py` for the feed. The build also writes `feed.xml`, an Atom feed of

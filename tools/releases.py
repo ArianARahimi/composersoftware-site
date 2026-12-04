@@ -4,12 +4,11 @@
 Usage: python3 tools/releases.py <site folder>
 
 Any element written like
-  <span class="release" data-repo="OWNER/REPO" data-view="tag">fallback</span><!--/release-->
+  <span class="release" data-repo="OWNER/REPO" data-view="version">fallback</span><!--/release-->
 gets the latest release of OWNER/REPO. Views:
   version  "v1.2.3"
   iso      "2026-01-31T12:00:00Z", for scripts
   first-iso  when the project was first released, for scripts
-  tag      "v1.2.3, 2026-01-31"
   notes    version, date, what's new and a link to the release
 Items marked <!--item OWNER/REPO-->...<!--/item--> inside <!--latest-->...<!--/latest-->
 are put newest project first: by first release, or by the latest release whose notes have
@@ -143,8 +142,6 @@ def render(repo, view, cache):
         return tag
     if view == "iso":
         return html.escape(rel["published_at"])   # for scripts: when it was released
-    if view == "tag":
-        return f"{tag}, {date}"
     if view == "notes":
         notes = whats_new(repo, rel, releases)
         return (f'<p><span class="lead">{tag}</span> <span class="dim">released {date}</span></p>\n'
