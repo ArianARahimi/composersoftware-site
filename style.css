@@ -541,8 +541,9 @@ code.wrap { overflow-wrap: anywhere; }
   margin-right: 8px;
   image-rendering: pixelated;
 }
-/* project pages show once their screenshots are in (head script, at most 0.5 s), so nothing pops in */
-html.wait body { visibility: hidden; }
+/* project pages show once their screenshots are in (head script, at most 0.5 s), so nothing pops in;
+   the top bar stays up so switching pages doesn't flash black */
+html.wait main, html.wait footer.site { visibility: hidden; }
 /* project icons, built into the stylesheet so they draw with the first frame */
 .icon-queenfisher { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVR4nO1WsW3DMBAkCW2UDOAyRYbQGO7y6TKGh0iR0qULZyYGL+mJ44sv0RSBFMkBAm2Lurs/vmg699fhDzwbe/D6VvFbHIs3zu8Xd6V67qFV/Ov7sjmJiCIR7ZoIPcWvn26qnoj48myit4EkhKP+LOI1Cewh6usWx0h3F0/k0sgXzJni3+DJ4B9tNI6fqz29umxkLM038UICiafUoP5Io2m8PI1aJOPRPcK/DUfFWRTBiUxi87IUgT0SHhWXuFlYi2tDzMWJFAykBg2mkkEsFW6B54g49ggYSK9oqKlexEsVW2alct2oVgKxJM4P0fPc+UiuK9Lg+ZKUfkv0JhW2iD7eRkf3vHIhF1OlEedb4qseOKtmYRIhKyWj71vzsWdKO6QH3rQMmsQi3zOJJmQP0HtPwC+cQg9xDWnE02wgWgY8bKWmCMbPqNmwSm9BMQHsBS2C+0BNxViMJCDAt2BQz3IKi7v2uGWtmUv6ytoHvMHDf7Gp4lqg+CIi675qRDExGFyQxBpoKjuUKHI0YSXQfCgpHESyw4g6lKQ5xv1tqIeSuBjQpBZ5k7hlwqpoj7xJ3MKhinqBflP8H64DfgDuEM/46an1KAAAAABJRU5ErkJggg=="); }
 .icon-vt-quarantine { background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAZNJREFUWIXVletRhDAUhQ+OvVjALcA+LAALsIE0YAGhgK3AAuB/UseWcf0R8n5sEAQ9M0yc7KzftydwAf5iSDFDMtsVzPxbrKdsh5m1BogAu2Iy+07mQKlcADE8lEjXotRGyaHUAKZARgOazAoAGHO52op3Da2/AIic0yMQwiMJm5AYbWsQ0QoHAFFm1Y7A/aNd8HhfCFE8jqZA2kD8Ydh1uE1OIhEYShKnNiBEfi/sbkApcheIzm1AqRjy+bac10AKd9/Z2EAeO0Qku0Ay0+ivUuZ5ZhqZAclEigHJgFgvcB88EEhjJVpwIuXgZvUCawv9DfSmDt/ZQI9ECi834OH9EvKxRPuXy+76y0/B6P8cpvzjZVnwcXuNhlD57jfvgNojCADPj8ogbSTml8XtpXBkE/DuFVZ4TaL6moT07/JsGDXGsIcLCCHQgrcTPHrRHCDVcfY/ufEqAtsktsPbtUjmYv1B/My/Y3/taVrHcMjzvlEihR975q3IXOI8OEwL18Ft7Hi+BO5jZ/slcJdL4anEv883sc8ktjI0lxIAAAAASUVORK5CYII="); }
