@@ -324,6 +324,7 @@ footer.site p + p { margin-top: 4px; }
 .shot-win a + a { padding-top: 0; }   /* one 8px gap between stacked shots */
 @media (max-width: 760px) {
   .about-row { grid-template-columns: 1fr; gap: 32px; }
+  .project-body { grid-template-columns: 1fr; }
 }
 
 /* project windows: the whole window opens the project page (site.js) */
@@ -530,14 +531,13 @@ code.wrap { overflow-wrap: anywhere; }
   margin: 0 0 8px 16px;
   image-rendering: pixelated;
 }
-.project-body { grid-template-areas: "text icon" "text shot"; grid-template-rows: auto 1fr; }
-.project-body > div { grid-area: text; }
-.project-body > .win-icon { grid-area: icon; justify-self: end; float: none; margin: 0; }
-.project-body > .shot { grid-area: shot; }
-@media (max-width: 760px) {   /* one column: the icon floats beside the text, like the other windows */
-  .project-body { display: block; }
-  .project-body > .win-icon { float: right; margin: 0 0 8px 16px; }
-  .project-body > .shot { margin-top: 24px; }
+/* project icon beside a project page's title, as tall as the title */
+.title-icon {
+  vertical-align: top;
+  width: 32px;
+  height: 32px;
+  margin-right: 16px;
+  image-rendering: pixelated;
 }
 
 /* small phones: narrower tiles so the download window fits a 320px screen */
