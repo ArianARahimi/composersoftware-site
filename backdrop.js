@@ -10,7 +10,7 @@
 // slides as one piece, a screen pixel at a time, and both layers scroll up and
 // down together, so blocks always line up and keep their size. The colours,
 // one dim dark blue, slowly flow from dark to bright. Timed
-// by counting frames, about 60 updates a second on an even beat. Only drawn
+// by counting frames: every frame the screen shows (about 60 a second on phones). Only drawn
 // while on screen. The page loads this file only for visitors who allow
 // motion and haven't asked to save data.
 
@@ -197,7 +197,7 @@ function backdropStart() {
       if (gaps.length > 16) gaps.shift();
       if (gaps.length >= 8) {
         frameMs = Math.min(50, Math.max(2, [...gaps].sort((a, b) => a - b)[gaps.length >> 1]));
-        skip = Math.max(1, Math.round(16.7 / frameMs));
+        skip = phone ? Math.max(1, Math.round(16.7 / frameMs)) : 1;   // desktops: every frame the screen shows
       }
     }
     if (!frameMs || !visible || document.hidden) return;   // holds still until the first measurement
