@@ -542,6 +542,7 @@ code.wrap { overflow-wrap: anywhere; }
 /* a project page's highlights in its icon's main colour (header and footer stay yellow) */
 main.qf { --yellow: #80cc00; }
 main.vtq { --yellow: #0099ff; }
+main a, main .download > summary { --yellow: #ffff55; }   /* links and buttons keep the site's yellow highlight */
 
 /* small phones: narrower tiles so the download window fits a 320px screen */
 @media (max-width: 420px) {
