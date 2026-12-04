@@ -1,7 +1,8 @@
 // moving pattern behind the top of the page. Two layers, each a tiling
 // pattern, mixed half and half. Each layer bends its rows sideways with a
 // slow sine wave (all rows together, or alternate rows in opposite
-// directions), scrolls, and every so often eases into a new set of wave
+// directions) or stretches and squashes them in bands rolling down the
+// screen, scrolls, and every so often eases into a new set of wave
 // settings. A new random combination on every visit.
 //
 // Kept calm on purpose: pattern pixels are 4 CSS pixels (2 on narrow screens),
@@ -74,13 +75,13 @@ function backdropStart() {
   function layer(palette) {
     const f = any(PATTERNS), field = new Uint8Array(T * T);
     for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) field[y * T + x] = Math.round(f(x, y) * 2) & 255;   // in half units
+    const mode = any(["side", "split", "squash"]);
     return {
-      field, palette,
-      mode: any(["side", "split"]),
+      field, palette, mode,
       sets: Array.from({ length: 3 }, settings),
       hold: rand(10, 16),                               // seconds per set of settings
       freq: rand(0.04, 0.16),                           // radians per row, for the whole visit
-      dir: sign(),                                      // wave direction, for the whole visit
+      dir: mode === "squash" ? -1 : sign(),             // wave direction, for the whole visit (squash rolls down)
       vx: rand(-3, 3),                                  // sideways scroll, pattern pixels per second
       drift: rand(6, 14) * sign(),                      // colour bands creep by this many pattern units per second
     };
@@ -156,12 +157,16 @@ function backdropStart() {
     };
     // rows sit on lines that scroll up or down a screen pixel at a time, the
     // same lines for both layers
-    // Each row slides sideways (alternate rows opposite in split mode).
+    // Each row slides sideways (alternate rows opposite in split mode), or in
+    // squash mode shows a pattern row a whole number of rows away, so bands of
+    // rows stretch and squash; kept below one row per row, so rows never fold over.
     const f = Math.round(-sy * px);
+    const amp = l.mode === "squash" ? Math.min(q.amp, 0.8 / q.freq) : q.amp;
     for (let y = ((f % px) + px) % px - px; y < H; y += px) {
       const row = (y - f) / px;                         // the pattern row in this band
-      const wave = q.amp * Math.sin(q.freq * row + phase[i]);
-      fill(y, Math.round((sx + (l.mode === "split" && (row & 1) ? -wave : wave)) * px), f);
+      const wave = amp * Math.sin(q.freq * row + phase[i]);
+      if (l.mode === "squash") fill(y, Math.round(sx * px), f - Math.round(wave) * px);
+      else fill(y, Math.round((sx + (l.mode === "split" && (row & 1) ? -wave : wave)) * px), f);
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
